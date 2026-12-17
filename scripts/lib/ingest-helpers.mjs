@@ -255,7 +255,7 @@ function matchDateRange(rawText) {
 	}
 
 	const monthFirst = new RegExp(
-		`^${MONTH_PATTERN}\\s+(\\d{1,2})\\s*(?:[–—-]\\s*(?:${MONTH_PATTERN}\\s+)?(\\d{1,2}))?,?\\s*(\\d{4})`,
+		`^${MONTH_PATTERN}\\s+(\\d{1,2})\\s*(?:(?:[–—-]|to\\b)\\s*(?:${MONTH_PATTERN}\\s+)?(\\d{1,2}))?,?\\s*(\\d{4})`,
 		'i',
 	);
 	const mf = text.match(monthFirst);
@@ -302,6 +302,16 @@ export function deriveCoverageWindow(body, title) {
 	if (title) {
 		const fromTitle = matchDateRange(title.replace(/^.*?—\s*/, ''));
 		if (fromTitle) return fromTitle;
+	}
+
+	// The title may give only the publication date, with the period stated in the
+	// opening lines: "*Covering roughly December 3–17, 2026, …*" or "This brief
+	// covers … news from about Dec 6 to Dec 13, 2026."
+	const opening = body.slice(0, 1500);
+	const phrase = opening.match(/^[\s>*_]*covering\s+|\bbrief covers\b[^\n]*?\bfrom\s+/im);
+	if (phrase) {
+		const fromPhrase = matchDateRange(opening.slice(phrase.index + phrase[0].length));
+		if (fromPhrase) return fromPhrase;
 	}
 
 	return undefined;

@@ -45,6 +45,11 @@ is reported to the owner, not republished.
 
 ## 2. Briefs, oldest first
 
+The brief task's layout varies from week to week (a date range or a single date
+in the title). If ingest cannot derive the coverage window, put `windowStart`
+and `windowEnd` in the frontmatter from the brief's own statement of the period
+it covers; if it states none, report it instead of guessing.
+
 1. `cp "<file>" inbox/science-brief-YYYY-MM-DD.md`
 2. Read it. Add a `summary:` to its frontmatter, at most 300 characters, built
    from its lead headlines. Say only what the brief says and keep its hedges
