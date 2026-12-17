@@ -1,17 +1,19 @@
 # Weekly publishing
 
 The procedure the scheduled task **Publish weekly briefs and reviews** follows
-every Monday afternoon. It can also be followed by hand. Field rules, caption
+every Monday at 08:00. It can also be followed by hand. Field rules, caption
 conventions and script flags are in [CONTENT.md](../CONTENT.md).
 
 ## Where new content comes from
 
-- **Science brief:** the Sunday cloud task "Weekly review" writes
-  `science-brief-YYYY-MM-DD.md` inside its own cloud session. It reaches this
-  Mac when the owner downloads it (to `~/Downloads`), or lands under
-  `~/Downloads/Science Reviews/` if that task is ever given a folder there.
-- **Review:** the Monday 09:00 task "Weekly bio science review" saves a `.docx`
-  into `~/Downloads/Science Reviews/Claude Weekly/`.
+Both arrive in `~/Downloads/Science Reviews/Claude Weekly/`, written by Claude
+scheduled tasks that run on this Mac:
+
+- **Science brief:** "Biotech News", Sundays 08:00, saves
+  `science-brief-YYYY-MM-DD.md`.
+- **Review:** "Weekly bio science review", Mondays 09:00, saves a `.docx`. That
+  is after this job's 08:00 run, so a review is published the following Monday
+  unless the review task is moved earlier.
 
 ## Rules
 
