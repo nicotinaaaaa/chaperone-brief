@@ -1,0 +1,78 @@
+{
+	"APOL1_Kidney_Disease_Review.docx": {
+		"sha256": "a2ea3694ca3f0413d05bb5cd63f2697e59603cab397b6698651f798164eda088",
+		"slug": "apol1-mediated-kidney-disease-a-trypanolytic-innate-immune-protein-turned-podocyte-toxin"
+	},
+	"ATTR_Amyloidosis_CRISPR_Review.docx": {
+		"sha256": "bb96db35c97344cb4f4730b5050652a16b46326d6b92bf5376ec391eab96326c",
+		"slug": "cutting-the-supply-clearing-the-deposit-transthyretin-amyloidosis-from-tetramer-kinetics-to-in-vivo-crispr-gene-editing"
+	},
+	"Beta_Cell_Dedifferentiation_T2D_Review.docx": {
+		"sha256": "a3b1985eefa336033c82d9273d56dbaa2b2e6df37cff3bc8a493a9fafe53a3c5",
+		"slug": "beta-cell-dedifferentiation-and-the-loss-of-islet-cell-identity-in-type-2-diabetes"
+	},
+	"CHIP_Cardiovascular_Disease_Review.docx": {
+		"sha256": "e42b55cb820eac9605d324ec3ecbc287528dd95c8964a9ace54dea44f302466f",
+		"slug": "clonal-haematopoiesis-of-indeterminate-potential-as-a-cardiovascular-risk-factor-somatic-mutations-inflammasome-biology-and-the-case-for-mutation-guided-anti-inflammatory-therapy"
+	},
+	"Cerebral_Malaria_PfEMP1_EPCR_Review.docx": {
+		"sha256": "acd2f097f3c7a16738d1c53065661795676df5039ce041f2005db16a811531ea",
+		"slug": "binding-where-it-hurts-pfemp1-epcr-engagement-and-the-pathogenesis-of-cerebral-malaria"
+	},
+	"EBV_Multiple_Sclerosis_Review.docx": {
+		"sha256": "fea1a41485763647b39f75c5f69aefe3cf5d4dd48aeee4caad828e9950ff7d6e",
+		"slug": "epstein-barr-virus-as-the-trigger-of-multiple-sclerosis-molecular-mimicry-the-infected-b-cell-and-the-failure-of-antiviral-immune-control"
+	},
+	"Ferroptosis_Persister_Cells_Review.docx": {
+		"sha256": "c9f8a5e337cd130d8e96ca1b1553417cafa3454e96bf3e99773b78a912c24e01",
+		"slug": "ferroptosis-as-an-achilles-heel-of-drug-tolerant-persister-cancer-cells"
+	},
+	"GDF15_GFRAL_Cancer_Cachexia_Review.docx": {
+		"sha256": "9878b1b038f8fb704a47c4753e8d1aa4f9a93a983ea20cdeca21c2b1de3bd0fd",
+		"slug": "somatic-distress-as-a-drug-target-the-gdf-15-gfral-axis-in-cancer-cachexia"
+	},
+	"Glymphatic_Clearance_Review.docx": {
+		"sha256": "83b24a1e6e1d33f30f99363d7d7a01adfc8820a97cc068989220a4682755e390",
+		"slug": "sleep-dependent-glymphatic-clearance-and-neurodegeneration"
+	},
+	"HIV_Latent_Reservoir_Review.docx": {
+		"sha256": "b89572517b8fd145f3737a4afe0bfbd415c6218d365f6fbf57fe72adb950a28b",
+		"slug": "the-latent-hiv-1-reservoir-molecular-architecture-of-proviral-silencing-clonal-persistence-and-the-path-to-a-cure"
+	},
+	"Intercellular_Mitochondrial_Transfer_Review.docx": {
+		"sha256": "0bedc06306efee5da60fa6ad5d9021257fcd1d1f4f4f128058ad243b70a14041",
+		"slug": "organelles-on-the-move-intercellular-mitochondrial-transfer-in-tissue-homeostasis-cancer-and-cell-therapy"
+	},
+	"LINE1_cGAS_STING_Inflammaging_Review.docx": {
+		"sha256": "979815102e8cd6e9a14a567c6f17d4b22e613215f1616688815a49630eeab2a4",
+		"slug": "waking-the-hidden-genome-line-1-retrotransposon-derepression-cgas-sting-activation-and-the-sterile-inflammation-of-ageing"
+	},
+	"MRGPRX2_Pseudoallergy_Review.docx": {
+		"sha256": "f90a6c655c6e75dd7bc0afd1c475191ebe7f91185ffb9b68fa3e1a49222be3bf",
+		"slug": "mrgprx2-allergy-without-antibodies"
+	},
+	"Neuron_Glioma_Synapse_Review.docx": {
+		"sha256": "c28578ae47eb96f2de1d09773db3425e034fa560a94436813b9e7e7e02c1ff74",
+		"slug": "the-malignant-synapse-neuron-to-glioma-synaptic-communication-as-a-driver-of-brain-tumour-progression"
+	},
+	"Phage_Therapy_MDR_Review.docx": {
+		"sha256": "5217b8815abcb47ec4baa4393e1b757b78e4614de4a89ba5746034e5f55436a7",
+		"slug": "bacteriophage-therapy-for-multidrug-resistant-bacterial-infection-molecular-mechanism-the-coevolutionary-arms-race-and-the-gap-between-compassionate-use-and-randomised-evidence"
+	},
+	"Preeclampsia_sFlt1_PlGF_Axis_Review.docx": {
+		"sha256": "59cde5dcc6f2e4c21c38015a3dc4b0445ed3dfff0c7952ebb8caf0d357462804",
+		"slug": "syncytiotrophoblast-stress-and-the-sflt-1-plgf-axis-in-preeclampsia"
+	},
+	"Somatic_CAG_Expansion_MMR_Huntingtons_Review.docx": {
+		"sha256": "19f08138183a34703c37fc397fabc09323ea173cae8a8e4dcfdbc1bff572161a",
+		"slug": "the-repeat-that-keeps-growing-somatic-cag-expansion-and-dna-mismatch-repair-as-the-engine-of-huntingtons-disease"
+	},
+	"Trained_Immunity_BCG_Review.docx": {
+		"sha256": "d9fda91dea276bf9520947863a4c4a51e2b5d29c832c114bbe57788549da79b2",
+		"slug": "trained-immunity-how-bcg-vaccination-reprograms-innate-immune-memory"
+	},
+	"ecDNA_Oncogene_Amplification_Review.docx": {
+		"sha256": "165425a957a559f0595dd88c6c32b9f8b6562923d3a9531243d8bda6a607f4c5",
+		"slug": "cancers-circular-genome-extrachromosomal-dna-as-a-driver-of-oncogene-amplification-tumour-heterogeneity-and-therapy-resistance"
+	}
+}

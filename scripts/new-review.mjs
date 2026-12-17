@@ -14,6 +14,8 @@ import {
 	normalizeFiguresAndCaptions,
 	toDateOnly,
 	printValidationErrors,
+	recordReviewSource,
+	sha256File,
 } from './lib/ingest-helpers.mjs';
 
 const {
@@ -177,6 +179,7 @@ fs.writeFileSync(destPath, matter.stringify(finalBody, outputData));
 if (resolvedDocx && docxDestPath) {
 	fs.mkdirSync(downloadsDir, { recursive: true });
 	fs.copyFileSync(resolvedDocx, docxDestPath);
+	recordReviewSource(path.basename(resolvedDocx), { sha256: sha256File(resolvedDocx), slug });
 }
 
 if (resolvedFigures && figuresDestDir) {

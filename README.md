@@ -122,6 +122,11 @@ deliberate decision, not a surprise.
   push to `main`, independently of Netlify's own build. A PR with a broken
   brief or a schema violation fails CI before it can be merged, not after
   it's already live.
+- **Weekly publishing** — a scheduled task in the Claude desktop app follows
+  [docs/weekly-publish.md](docs/weekly-publish.md) every Monday: it lists new
+  briefs and review documents (`node scripts/find-new-content.mjs`), publishes
+  them, and checks each new review page (`node scripts/check-review-page.mjs`)
+  before committing it.
 - **`scripts/publish.sh`** — the non-interactive wrapper a scheduled task
   runs: ingest → build → commit → push, stopping (non-zero exit, nothing
   left half-done) at the first stage that fails.

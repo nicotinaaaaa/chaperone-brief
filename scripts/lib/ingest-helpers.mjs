@@ -1,3 +1,25 @@
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// Which source document each published review came from, keyed by file name:
+// { "X_Review.docx": { sha256, slug } }. new-review.mjs writes it and
+// find-new-content.mjs reads it.
+export const REVIEW_SOURCES_PATH = 'scripts/review-sources.json';
+
+export function sha256File(file) {
+	return createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+}
+
+export function readReviewSources(file = REVIEW_SOURCES_PATH) {
+	return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')) : {};
+}
+
+export function recordReviewSource(name, entry, file = REVIEW_SOURCES_PATH) {
+	const all = { ...readReviewSources(file), [name]: entry };
+	const sorted = Object.fromEntries(Object.keys(all).sort().map((key) => [key, all[key]]));
+	fs.writeFileSync(file, `${JSON.stringify(sorted, null, '\t')}\n`);
+}
+
 // valueFlags: names of flags that take a following value, e.g. ['slug', 'docx']
 // for --slug <value> --docx <value>. Returns { force, inputPath, ...values }.
 export function parseArgs(argv, valueFlags = []) {
