@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { fail, slugify, deriveTitleFromH1, toDateOnly } from './lib/ingest-helpers.mjs';
 
 const LOCAL_BIN = path.join(os.homedir(), '.local', 'bin');
@@ -145,9 +146,24 @@ if (fs.existsSync(destFiguresDir) && !force) {
 
 const tempExtractDir = fs.mkdtempSync(path.join(os.tmpdir(), 'docx-to-md-'));
 
+// Some documents place figures in one-cell layout tables, which would stay HTML
+// and show their image syntax literally; the filter unwraps exactly those.
+const UNWRAP_FILTER = fileURLToPath(new URL('./lib/unwrap-layout-tables.lua', import.meta.url));
+
 const conversion = spawnSync(
 	pandocPath,
-	[resolvedInput, '-f', 'docx', '-t', 'gfm', '--wrap=preserve', `--extract-media=${tempExtractDir}`, '-o', '-'],
+	[
+		resolvedInput,
+		'-f',
+		'docx',
+		'-t',
+		'gfm',
+		'--wrap=preserve',
+		`--lua-filter=${UNWRAP_FILTER}`,
+		`--extract-media=${tempExtractDir}`,
+		'-o',
+		'-',
+	],
 	{ encoding: 'utf-8', maxBuffer: 100 * 1024 * 1024 },
 );
 
@@ -211,8 +227,9 @@ markdown = markdown.replace(IMAGE_PATTERN, (match, mdAlt, mdSrc, htmlSrc) => {
 fs.rmSync(tempExtractDir, { recursive: true, force: true });
 
 // --- Derive what we safely can; TODO-stub the rest ---
-// A first heading that is just a section name ("Abstract") is not a title.
-const SECTION_NAME = /^(?:\*\*)?\s*(abstract|summary|introduction|contents|references)\b/i;
+// A first heading that is just a section name ("Abstract", "1. Introduction")
+// is not a title.
+const SECTION_NAME = /^(?:\*\*)?\s*(\d+(\.\d+)*\.?\s|(abstract|summary|introduction|contents|references)\b)/i;
 const headingTitle = deriveTitleFromH1(markdown);
 const titleFromHeading = headingTitle && !SECTION_NAME.test(headingTitle) ? headingTitle : null;
 const derivedTitle = wordTitle || titleFromHeading;

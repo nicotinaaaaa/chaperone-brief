@@ -121,6 +121,28 @@ const MANIFEST = {
 		h2Text: [],
 		shiftHeadings: true,
 	},
+	'line1-cgas-sting-inflammaging-review.md': {
+		deleteText: [],
+		h1Text: [
+			'Waking the Hidden Genome: LINE-1 Retrotransposon Derepression, cGAS–STING Activation, and the Sterile Inflammation of Ageing',
+		],
+		h2Text: [],
+		shiftHeadings: true,
+	},
+	'mrgprx2-pseudoallergy-review.md': {
+		deleteText: [],
+		h1Text: ['MRGPRX2: Allergy Without Antibodies'],
+		h2Text: [],
+		shiftHeadings: true,
+	},
+	'ebv-multiple-sclerosis-review.md': {
+		deleteText: ['REVIEW ARTICLE'],
+		h1Text: [
+			'Epstein–Barr Virus as the Trigger of Multiple Sclerosis: Molecular Mimicry, the Infected B Cell, and the Failure of Antiviral Immune Control',
+		],
+		h2Text: [],
+		shiftHeadings: true,
+	},
 };
 
 const inputPath = process.argv[2];
@@ -205,9 +227,17 @@ for (let i = 0; i < lines.length; i++) {
 	if (boldMatch) {
 		text = boldMatch[1].trim();
 		style = 'bold';
-	} else if (!pastReferences && PLAIN_NUMBERED.test(trimmed)) {
+	} else if (!shiftHeadings && !pastReferences && PLAIN_NUMBERED.test(trimmed)) {
+		// Only meaningful where sections are pseudo-headings: a document with real
+		// heading styles uses plain "1. …" paragraphs for lists (open questions),
+		// which must not become sections.
 		text = trimmed.replace(/\\\./, '.');
 		style = 'plain';
+	} else if ([...manifest.deleteText, ...manifest.h1Text].includes(norm(trimmed))) {
+		// Some documents set the title (or a kicker) as an ordinary paragraph;
+		// only an exact manifest entry makes a plain line a candidate.
+		text = trimmed;
+		style = 'manifest';
 	} else if (BARE_WORD.test(trimmed)) {
 		// Trained-Immunity-BCG's section labels are plain text, not bold —
 		// "Abstract"/"References" alone on a line, no ** and no digits.

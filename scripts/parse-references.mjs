@@ -81,6 +81,37 @@ function extractCommon(text) {
 	return { doiMatch, doi, pmid, nctMatches, url };
 }
 
+// Split "Authors. Title. Journal" at sentence periods. A title ending in "?" or
+// "!" has no period to split on ("…gain-of-function? Am J Physiol."), so it gets
+// one — but only where the journal is all that follows, because a "?" can also
+// sit inside a title ("Antibody or anybody? Considering the role of…"). "vs." is
+// not a sentence end ("Late vs. early preeclampsia"), so its period is hidden
+// from the split. ("et al." is deliberately not protected: it ends the author
+// list, which IS the authors/title boundary.)
+function splitSegments(head) {
+	return head
+		.replace(/([?!])\s+(?=[A-Z](?:(?!\.\s)[^?!])*\.?\s*$)/, '$1. ')
+		.replace(/\b(vs)\.(\s+)/gi, '$1\u0001$2')
+		.split(/\.\s+/)
+		.map((s) => s.replace(/\u0001/g, '.').trim())
+		.filter(Boolean);
+}
+
+// The journal's name only: "Nature 566:73–78", "Nature, 566(7742), 120–125" and
+// "bioRxiv (preprint, not peer reviewed) 2025.10.03.680361" carry volume, pages,
+// status notes or a preprint posting number after it.
+function journalName(raw) {
+	return raw
+		?.replace(/\s*\((?:preprint|advance online|in press|online ahead of print)[^)]*\)/gi, '')
+		.replace(/,?\s+\d+(?:\s*\(\d+(?:[-–]\d+)?\))?\s*[:,]\s*[\w–.-]+$/, '')
+		.replace(/,\s*\d+(?:\(\d+\))?\s*$/, '')
+		.replace(/\s+\d[\d.]*$/, '')
+		.replace(/\s*\[[^\]]*\]\s*$/, '')
+		.replace(/\s*\[?preprint\]?\s*$/i, '')
+		.replace(/\.$/, '')
+		.trim();
+}
+
 function parseVancouver(text) {
 	const { doiMatch, doi, pmid, url } = extractCommon(text);
 	const beforeDoi = doiMatch ? text.slice(0, doiMatch.index) : text;
@@ -98,17 +129,7 @@ function parseVancouver(text) {
 		const years = [...beforeDoi.matchAll(/\b((?:19|20)\d{2})\b/g)];
 		year = years.length ? years[years.length - 1][1] : undefined;
 	}
-	// A title ending in "?" or "!" has no period to split on ("...gain-of-
-	// function? Am J Physiol Renal Physiol."), so give it one.
-	head = head.replace(/([?!])\s+(?=[A-Z])/g, '$1. ');
-	// "vs." inside a title is not a sentence end ("Late vs. early preeclampsia"):
-	// hide its period from the split, then put it back. ("et al." is deliberately
-	// not protected — it ends the author list, which IS the authors/title boundary.)
-	head = head.replace(/\b(vs)\.(\s+)/gi, '$1\u0001$2');
-	const parts = head
-		.split(/\.\s+/)
-		.map((s) => s.replace(/\u0001/g, '.').trim())
-		.filter(Boolean);
+	const parts = splitSegments(head);
 	// Drop trailing date/status clauses that follow the journal name.
 	while (
 		parts.length > 3 &&
@@ -122,16 +143,16 @@ function parseVancouver(text) {
 	// internal period ("vs. placebo") would otherwise be silently truncated and
 	// the journal taken from the wrong fragment.
 	const [authors, title, rawJournal] = parts;
-	const journal = rawJournal?.replace(/\s*\[[^\]]*\]\s*$/, '').replace(/\s*\[?preprint\]?\s*$/i, '').trim();
+	const journal = journalName(rawJournal);
 	const needsReview = parts.length !== 3 || !title || !url || !journal;
 	return { kind: needsReview ? 'needs-review' : 'article', authors, title, journal, year, doi, pmid, url, text };
 }
 
-// HIV's file: "Authors (Year). Title. Journal, Vol(Issue), Pages.
-// https://doi.org/DOI (PMID N)" or "...Journal. Retrieved via Consensus: URL"
-// — year sits right after the authors, not at the end, so Vancouver's
-// tail-anchored split doesn't apply; title/journal are the two segments
-// right after "(Year). ".
+// APA style (the HIV and LINE-1 files): "Authors (Year). Title. Journal,
+// Vol(Issue), Pages. https://doi.org/DOI (PMID N)" or "...Journal. Retrieved via
+// Consensus: URL" — the year sits right after the authors, not at the end, so
+// Vancouver's tail-anchored split doesn't apply; title/journal are the two
+// segments right after "(Year). ".
 function parseApa(text) {
 	const { doiMatch, doi, pmid, url } = extractCommon(text);
 	const yearMatch = text.match(/^(.+?)\s\((\d{4})\)\.\s*/);
@@ -141,9 +162,10 @@ function parseApa(text) {
 	const rest = text.slice(yearMatch.index + yearMatch[0].length);
 	const stopAt = doiMatch ? doiMatch.index - (text.length - rest.length) : rest.search(/Retrieved via Consensus/i);
 	const head = stopAt > -1 ? rest.slice(0, stopAt) : rest;
-	const parts = head.split(/\.\s+/).map((s) => s.trim()).filter(Boolean);
-	const [title, journal] = parts;
-	const needsReview = !title || !url || !journal;
+	const parts = splitSegments(head);
+	const [title, rawJournal] = parts;
+	const journal = journalName(rawJournal);
+	const needsReview = parts.length !== 2 || !title || !url || !journal;
 	return { kind: needsReview ? 'needs-review' : 'article', authors, title, journal, year, doi, pmid, url, text };
 }
 
@@ -156,8 +178,10 @@ const MD_LINK = /(?<!\\)\[([^\]]*)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g;
 
 function parseOne(entry) {
 	// Drop emphasis markers and undo pandoc's markdown escapes (\[ \] \. …),
-	// which are formatting artifacts, not part of the citation.
+	// which are formatting artifacts, not part of the citation. Likewise inline
+	// HTML formatting ("<u>doi:…</u>"), which would otherwise end up in the DOI.
 	const text = entry.text
+		.replace(/<\/?(?:u|em|i|b|strong|sup|sub|span|a)(?:\s[^>]*)?>/gi, '')
 		.replace(MD_LINK, '$1 $2')
 		.replace(/\*/g, '')
 		.replace(/\\([\\`_{}\[\]()#+\-.!|<>~])/g, '$1');
@@ -173,7 +197,9 @@ function parseOne(entry) {
 		const title = (segments[1] ?? segments[0]).replace(/^NCT\d{8}\s*[—–-]\s*/, '').trim();
 		return { kind: 'trial', title, url: `https://clinicaltrials.gov/study/${nctMatches[0]}`, nct: nctMatches[0], text };
 	}
-	return entry.noExplicitMarker ? parseApa(text) : parseVancouver(text);
+	// APA entries are recognised by "(Year). " with no Vancouver "Year;Volume".
+	const apa = entry.noExplicitMarker || (/\s\((?:19|20)\d{2}\)\.\s/.test(text) && !/\b(?:19|20)\d{2};/.test(text));
+	return apa ? parseApa(text) : parseVancouver(text);
 }
 
 const parsed = entries.map((e) => ({ num: e.num, ...parseOne(e) }));

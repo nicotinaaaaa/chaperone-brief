@@ -128,6 +128,43 @@ const MANIFEST = {
 		tags: ['transthyretin-amyloidosis', 'CRISPR-Cas9', 'protein-misfolding', 'cardiac-amyloidosis'],
 		draft: false,
 	},
+	'line1-cgas-sting-inflammaging-review.md': {
+		summary:
+			'Ageing cells lose their grip on LINE-1, the one retrotransposon in our genome that can still copy itself, and its DNA in the cytoplasm switches on the cGAS–STING sensor, driving the chronic interferon inflammation of old age. The review weighs that case and the drugs being tested against it, chiefly reverse-transcriptase inhibitors in early trials, and asks whether they work through LINE-1 at all.',
+		subfield: 'ageing',
+		tags: ['LINE-1', 'cGAS-STING', 'inflammaging', 'cellular-senescence'],
+		draft: false,
+	},
+	'mrgprx2-pseudoallergy-review.md': {
+		summary:
+			'MRGPRX2, a mast-cell receptor identified in 2015, explains allergy-like drug reactions that involve no antibodies: it responds to positively charged drugs and peptides, from neuromuscular blockers and fluoroquinolones to substance P. Selective oral antagonists have reached phase 2, but the first controlled trial was stopped before it could test the pathway in patients, and no clinical test yet tells these reactions apart from true IgE allergy.',
+		subfield: 'immunology',
+		tags: ['MRGPRX2', 'mast-cells', 'pseudoallergy', 'drug-hypersensitivity'],
+		draft: false,
+		sourceOverrides: {
+			// No DOI in the document; this record was checked on PubMed (same title,
+			// authors and journal; published online 26 Dec 2022).
+			21: {
+				title: 'Allergenic and Mas-Related G Protein-Coupled Receptor X2-Activating Properties of Drugs: Resolving the Two',
+				authors: 'Sabato V, et al',
+				journal: 'J Allergy Clin Immunol Pract',
+				year: '2022',
+				doi: '10.1016/j.jaip.2022.12.014',
+				pmid: '36581077',
+				url: 'https://doi.org/10.1016/j.jaip.2022.12.014',
+			},
+		},
+		// A conference abstract with no DOI and not indexed on PubMed: it stays in
+		// the article's reference list but gets no `sources` entry.
+		skipSources: ['30'],
+	},
+	'ebv-multiple-sclerosis-review.md': {
+		summary:
+			'Multiple sclerosis risk rises 32-fold after Epstein–Barr virus infection, and the review sets out how the virus might cause it: part of its EBNA1 protein mimics three proteins of the central nervous system, infected B cells drive self-reactive T cells, and some immune systems fail to clear them. It then assesses vaccines, antivirals, B-cell depletion and EBV-specific T-cell therapy, and whether preventing infection could prevent the disease.',
+		subfield: 'virology',
+		tags: ['Epstein-Barr-virus', 'multiple-sclerosis', 'molecular-mimicry', 'EBNA1'],
+		draft: false,
+	},
 };
 
 // Optional filename arguments restrict the run to those manifest entries
@@ -167,6 +204,10 @@ for (const [filename, config] of Object.entries(MANIFEST)) {
 	for (const r of refs) {
 		if (r.kind === 'trial-bundle') {
 			totalDropped++;
+			continue;
+		}
+		if (config.skipSources?.includes(r.num)) {
+			console.log(`  ${filename}: reference [${r.num}] has no verifiable link — kept in the article only, not in sources`);
 			continue;
 		}
 		// A reference the parser could not split into authors / title / journal

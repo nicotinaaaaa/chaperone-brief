@@ -233,6 +233,10 @@ stub**, not a publishable file:
   cells often degrade in conversion), and a references/bibliography section
   (citation formatting is where conversion degrades most).
 
+A one-cell table that only holds a figure and its caption (a layout trick some
+documents use) is unwrapped during conversion, so the image and caption come
+out as ordinary markdown rather than as literal image syntax inside HTML.
+
 Writes only into `inbox/` — never touches `public/figures/` and never
 auto-publishes. Review the stub, fill in the TODOs, restructure headings if
 needed, then run `new-review.mjs` as usual.
